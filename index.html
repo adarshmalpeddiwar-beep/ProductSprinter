@@ -168,6 +168,16 @@
       background: var(--yellow); border: 3px solid var(--ink); padding: 4px 12px; box-shadow: 3px 3px 0 var(--ink);
       text-transform: uppercase; letter-spacing: 0.03em;
     }
+
+    /* Phone: one big page at a time. The window shows half the spread and slides with each turn. */
+    @media (max-width: 600px) {
+      .viewport { width: min(88vw, calc((100vh - 290px) * 0.75)); overflow: hidden; border-radius: 4px; }
+      .book { width: 200%; transform: translateX(-50%); filter: none; }
+      .book.show-left { transform: translateX(0); }
+      .book:not(.show-left) .whoosh { left: 75%; }
+      .book.show-left .whoosh { left: 25%; }
+      .face.front, .face.back { border-radius: 4px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .leaf, .book { transition-duration: 0.01s !important; }
       .leaf.flipping .face::after, .cast.on, .whoosh.pop { animation: none !important; }
@@ -180,8 +190,7 @@
   <span class="fx c" aria-hidden="true">BZZZT!</span>
   <span class="fx d" aria-hidden="true">WHAM!</span>
   <header>
-    <div class="kicker">A spectacular tale of rapid innovation</div>
-    <h1>Adarsh: <span>Product Sprinter!</span></h1>
+    <h1>A Spectacular Tale of <span>Rapid Innovation!</span></h1>
   </header>
   <div class="viewport">
     <div class="book at-start" id="book">
@@ -195,7 +204,6 @@
     <div class="counter" id="counter"></div>
     <button id="next" aria-label="Next page">Next &rarr;</button>
   </div>
-  <p class="hint">Click a page, swipe or use arrow keys to turn!</p>
 
   <script>
   {
@@ -207,6 +215,7 @@
       { front: "page7.jpg", back: "page8.jpg" }
     ];
     const spreads = ["Cover", "Steps 1–2", "Steps 3–4", "Steps 5–6", "Step 7 & contact"];
+    const pages = ["Cover", "Step 1", "Step 2", "Step 3", "Step 4", "Step 5", "Step 6", "Step 7"];
     const book = document.getElementById("book");
     const castR = document.getElementById("castR");
     const castL = document.getElementById("castL");
@@ -216,7 +225,10 @@
     const whoosh = document.getElementById("whoosh");
     const sfx = ["WHOOSH!", "FWIP!", "SWISH!", "FLAP!"];
     const DURATION = 1100;
+    const phoneQuery = window.matchMedia("(max-width: 600px)");
+    const isPhone = () => phoneQuery.matches;
     let turned = 0;      // number of leaves turned to the left
+    let page = 0;        // phone view: which single page (0-7) is showing
     let busy = false;
 
     const leaves = sheets.map((s, i) => {
@@ -225,7 +237,10 @@
       leaf.innerHTML =
         '<div class="face front"><img src="' + s.front + '" alt=""></div>' +
         '<div class="face back"><img src="' + s.back + '" alt=""></div>';
-      leaf.addEventListener("click", () => { leaf.classList.contains("turned") ? go(-1) : go(1); });
+      leaf.addEventListener("click", () => {
+        if (isPhone()) return;   // phone taps are handled on the book
+        leaf.classList.contains("turned") ? go(-1) : go(1);
+      });
       book.appendChild(leaf);
       return leaf;
     });
@@ -238,19 +253,25 @@
     }
 
     function render() {
-      book.classList.toggle("at-start", turned === 0);
-      book.classList.toggle("at-end", turned === leaves.length);
-      counter.textContent = spreads[turned] + "  ·  " + (turned + 1) + "/" + spreads.length;
-      prevBtn.disabled = turned === 0;
-      nextBtn.disabled = turned === leaves.length;
+      const phone = isPhone();
+      book.classList.toggle("at-start", !phone && turned === 0);
+      book.classList.toggle("at-end", !phone && turned === leaves.length);
+      book.classList.toggle("show-left", phone && page % 2 === 1);
+      if (phone) {
+        counter.textContent = pages[page] + "  ·  " + (page + 1) + "/" + pages.length;
+        prevBtn.disabled = page === 0;
+        nextBtn.disabled = page === pages.length - 1;
+      } else {
+        counter.textContent = spreads[turned] + "  ·  " + (turned + 1) + "/" + spreads.length;
+        prevBtn.disabled = turned === 0;
+        nextBtn.disabled = turned === leaves.length;
+      }
     }
 
-    function go(dir) {
-      if (busy) return;
+    function flip(dir) {
       const idx = dir > 0 ? turned : turned - 1;
-      if (idx < 0 || idx >= leaves.length) return;
-      busy = true;
       const leaf = leaves[idx];
+      busy = true;
       leaf.style.zIndex = 40;                      // keep the moving page above both stacks
       leaf.classList.remove("flipping"); void leaf.offsetWidth; leaf.classList.add("flipping");
       const cast = dir > 0 ? castR : castL;
@@ -259,9 +280,32 @@
       whoosh.classList.remove("pop"); void whoosh.offsetWidth; whoosh.classList.add("pop");
       leaf.classList.toggle("turned", dir > 0);
       turned += dir;
-      render();
       setTimeout(() => { leaf.classList.remove("flipping"); cast.classList.remove("on"); stack(); busy = false; }, DURATION);
     }
+
+    function go(dir) {
+      if (busy) return;
+      if (isPhone()) {
+        // One page at a time: odd pages sit on the left of a spread, even on the right.
+        const next = page + dir;
+        if (next < 0 || next >= pages.length) return;
+        const needTurned = Math.floor((next + 1) / 2);
+        page = next;
+        if (needTurned !== turned) flip(dir);
+        else { busy = true; setTimeout(() => { busy = false; }, 500); }
+      } else {
+        const idx = dir > 0 ? turned : turned - 1;
+        if (idx < 0 || idx >= leaves.length) return;
+        flip(dir);
+      }
+      render();
+    }
+
+    // Keep phone and desktop views in step when the screen size changes.
+    phoneQuery.addEventListener("change", () => {
+      if (isPhone()) page = turned === 0 ? 0 : turned * 2 - 1;
+      render();
+    });
 
     prevBtn.addEventListener("click", () => go(-1));
     nextBtn.addEventListener("click", () => go(1));
@@ -269,12 +313,18 @@
       if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(1); }
       if (e.key === "ArrowLeft") go(-1);
     });
+    // Phone: tap the left third of the page to go back, anywhere else to go forward.
+    book.addEventListener("click", (e) => {
+      if (!isPhone()) return;
+      const r = book.parentElement.getBoundingClientRect();
+      go(e.clientX - r.left < r.width * 0.33 ? -1 : 1);
+    });
     let sx = null;
     book.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
     book.addEventListener("touchend", (e) => {
       if (sx === null) return;
       const dx = e.changedTouches[0].clientX - sx; sx = null;
-      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 40) { e.preventDefault(); go(dx < 0 ? 1 : -1); }
     });
 
     sheets.forEach(s => { new Image().src = s.front; new Image().src = s.back; });
