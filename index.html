@@ -197,7 +197,6 @@
   </div>
   <div class="controls">
     <button id="prev" aria-label="Previous page">&larr; Prev</button>
-    <div class="counter" id="counter"></div>
     <button id="next" aria-label="Next page">Next &rarr;</button>
   </div>
 
@@ -254,11 +253,11 @@
       book.classList.toggle("at-end", !phone && turned === leaves.length);
       book.classList.toggle("show-left", phone && page % 2 === 1);
       if (phone) {
-        counter.textContent = pages[page] + "  ·  " + (page + 1) + "/" + pages.length;
+        if (counter) counter.textContent = pages[page] + "  ·  " + (page + 1) + "/" + pages.length;
         prevBtn.disabled = page === 0;
         nextBtn.disabled = page === pages.length - 1;
       } else {
-        counter.textContent = spreads[turned] + "  ·  " + (turned + 1) + "/" + spreads.length;
+        if (counter) counter.textContent = spreads[turned] + "  ·  " + (turned + 1) + "/" + spreads.length;
         prevBtn.disabled = turned === 0;
         nextBtn.disabled = turned === leaves.length;
       }
