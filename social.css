@@ -1,7 +1,7 @@
 /* Social links: fixed in the top-right corner on desktop, a centred row at the bottom on phones. */
 .social {
   position: fixed; top: 26px; right: 26px; z-index: 70;
-  display: flex; gap: 10px; align-items: center;
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
 }
 .social a {
   display: inline-flex; align-items: center; justify-content: center;
@@ -23,8 +23,9 @@
 .social .handle { display: none; }
 @media (max-width: 600px) {
   .social {
-    position: static; order: 99; justify-content: center; margin-top: 4px;
+    position: static; order: 99; flex-direction: row; justify-content: center; margin-top: 4px;
   }
   .social .handle { display: inline-block; font-size: 0.95rem; }
   .social a { width: 42px; height: 42px; }
 }
+.social a:nth-child(4) { background: var(--red, #e63b2e); color: #fff; }
