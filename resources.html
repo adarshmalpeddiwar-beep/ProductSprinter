@@ -128,18 +128,16 @@
 
   <main class="grid" id="grid" aria-label="Public GitHub repositories"></main>
 
-  <a class="all" href="https://github.com/adarshmalpeddiwar-beep?tab=repositories" target="_blank" rel="noopener">See everything on GitHub &rarr;</a>
 
   <script>
   {
     const USER = "adarshmalpeddiwar-beep";
-    // Snapshot of public repos; refreshed live from GitHub on load so new repos show up automatically.
+    // Each project opens its live site directly (not the GitHub repo).
     const fallback = [
-      { name: "507-mechanical-movements", description: "A collection of 507 mechanisms and 2D animations.", language: "JavaScript" },
-      { name: "ScrewStudio", description: "", language: "HTML" },
-      { name: "holobench", description: "", language: "HTML" },
-      { name: "fastener", description: "", language: "" },
-      { name: "Animeconsole", description: "", language: "HTML" }
+      { name: "507-mechanical-movements", description: "A collection of 507 mechanisms and 2D animations.", language: "JavaScript", html_url: "https://adarshmalpeddiwar-beep.github.io/507-mechanical-movements/" },
+      { name: "ScrewStudio", description: "Customise standard ISO screws and download CAD models.", language: "HTML", html_url: "https://adarshmalpeddiwar-beep.github.io/ScrewStudio/" },
+      { name: "holobench", description: "A holographic HUD over your webcam: load CAD assemblies and handle them with hand gestures.", language: "HTML", html_url: "https://adarshmalpeddiwar-beep.github.io/holobench/" },
+      { name: "Animeconsole", description: "AR Console by underdogbuilder.", language: "HTML", html_url: "https://adarshmalpeddiwar-beep.github.io/Animeconsole/" }
     ];
 
     // Repos kept off this page (matched by exact name).
@@ -161,7 +159,7 @@
       const go = document.createElement("span"); go.className = "go"; go.textContent = "Open \u2192";
       foot.append(tag, go);
       a.append(name, desc, foot);
-      a.setAttribute("aria-label", r.name + " on GitHub" + (r.description ? ": " + r.description : ""));
+      a.setAttribute("aria-label", r.name + (r.description ? ": " + r.description : ""));
       return a;
     }
 
@@ -183,13 +181,6 @@
 
     render(fallback);
 
-    fetch("https://api.github.com/users/" + USER + "/repos?type=owner&sort=pushed&per_page=100")
-      .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(data => {
-        const live = data.filter(r => !r.private && !r.fork && !r.archived);
-        if (live.length) render(live);
-      })
-      .catch(() => { /* keep the snapshot */ });
   }
   </script>
 </body>
