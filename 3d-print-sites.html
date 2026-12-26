@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24 sites for free 3D printable files — Adarsh: Product Sprinter</title>
+  <meta name="description" content="24 sites for free 3D printable files, collected by @underdogbuilder." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+    :root { --ink: #14110f; --yellow: #ffd23f; --red: #e63b2e; --blue: #1f4fb5; --blue2: #2a63d4; --paper: #fff7e4; }
+    body {
+      min-height: 100vh; overflow-x: hidden; position: relative;
+      color: var(--ink); font-family: "Comic Neue", "Comic Sans MS", system-ui, sans-serif;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 26px; padding: 40px 28px 56px;
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0) 35%, rgba(8,18,50,0.55) 100%),
+        repeating-conic-gradient(from 0deg at 50% 30%, var(--blue2) 0deg 7deg, var(--blue) 7deg 14deg);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.16) 1.3px, transparent 1.8px);
+      background-size: 11px 11px;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 30%, transparent 25%, #000 85%);
+              mask-image: radial-gradient(ellipse at 50% 30%, transparent 25%, #000 85%);
+    }
+    body::after {
+      content: ""; position: fixed; inset: 10px; pointer-events: none; z-index: 0;
+      border: 4px solid var(--ink); border-radius: 4px; box-shadow: 0 0 0 10px var(--paper);
+    }
+    body > * { position: relative; z-index: 1; }
+
+    .back {
+      align-self: flex-start; display: inline-block; text-decoration: none;
+      font-family: "Bangers", Impact, sans-serif; font-size: 1.2rem; letter-spacing: 0.06em;
+      padding: 8px 18px; border: 3px solid var(--ink); border-radius: 4px;
+      background: var(--paper); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); transform: rotate(-1.5deg);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .back:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+
+    header { text-align: center; transform: rotate(-2deg); }
+    .kicker {
+      display: inline-block; font-family: "Bangers", Impact, sans-serif; letter-spacing: 0.08em;
+      font-size: clamp(0.95rem, 2vw, 1.2rem); background: var(--paper);
+      border: 3px solid var(--ink); padding: 2px 12px; box-shadow: 4px 4px 0 var(--ink); margin-bottom: 8px;
+    }
+    h1 {
+      font-family: "Bangers", Impact, sans-serif; font-weight: 400; line-height: 0.95; letter-spacing: 0.04em;
+      font-size: clamp(2.6rem, 8vw, 5rem); color: var(--yellow);
+      -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
+      text-shadow: 5px 5px 0 var(--red), 8px 8px 0 var(--ink);
+    }
+    .intro {
+      max-width: 620px; text-align: center; font-size: 1.05rem; line-height: 1.45;
+      background: #fff; border: 3px solid var(--ink); border-radius: 50% / 40%;
+      padding: 18px 34px; box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .grid {
+      width: min(1080px, 100%);
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px;
+    }
+    .repo {
+      display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--ink);
+      background: var(--paper); border: 3px solid var(--ink); border-radius: 4px;
+      padding: 16px 16px 14px; box-shadow: 6px 6px 0 var(--ink);
+      transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+    }
+    .repo:nth-child(4n+1) { transform: rotate(-1deg); }
+    .repo:nth-child(4n+2) { transform: rotate(0.8deg); }
+    .repo:nth-child(4n+3) { transform: rotate(-0.5deg); }
+    .repo:nth-child(4n)   { transform: rotate(1.1deg); }
+    .repo:hover { transform: translate(-3px, -3px) rotate(0deg); box-shadow: 9px 9px 0 var(--ink); background: var(--yellow); }
+    .repo:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+    .repo:focus-visible { outline: 3px dashed #fff; outline-offset: 5px; }
+    .repo .name {
+      font-family: "Bangers", Impact, sans-serif; font-size: 1.55rem; letter-spacing: 0.04em; line-height: 1.05;
+      overflow-wrap: anywhere;
+    }
+    .repo .desc { font-size: 0.95rem; line-height: 1.35; flex: 1; }
+    .repo .desc.empty { opacity: 0.55; font-style: italic; }
+    .repo .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+    .tag {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;
+      border: 2px solid var(--ink); background: #fff; padding: 1px 8px; border-radius: 3px;
+    }
+    .tag:empty { visibility: hidden; }
+    .go {
+      font-family: "Bangers", Impact, sans-serif; font-size: 1.05rem; letter-spacing: 0.06em;
+      background: var(--red); color: #fff; border: 3px solid var(--ink); border-radius: 4px;
+      padding: 3px 12px; box-shadow: 3px 3px 0 var(--ink); white-space: nowrap;
+    }
+
+    .all {
+      display: inline-block; text-decoration: none; font-family: "Bangers", Impact, sans-serif;
+      font-size: 1.35rem; letter-spacing: 0.06em; padding: 8px 24px;
+      border: 3px solid var(--ink); border-radius: 4px; background: var(--yellow); color: var(--ink);
+      box-shadow: 5px 5px 0 var(--ink); transform: rotate(1.5deg); transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .all:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+
+    @media (max-width: 600px) {
+      body { padding: 30px 22px 44px; gap: 22px; }
+      .intro { border-radius: 18px; padding: 14px 18px; }
+      .grid { gap: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .repo, .back, .all { transition: none; }
+    }
+  
+    /* Featured card: 24 free 3D-print sites */
+    .feature {
+      width: min(1080px, 100%); background: var(--paper); border: 4px solid var(--ink); border-radius: 4px;
+      box-shadow: 8px 8px 0 var(--ink); padding: 22px 22px 18px; transform: rotate(-0.4deg);
+    }
+    .feature-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+    .badge {
+      font-family: "Bangers", Impact, sans-serif; font-size: 1.15rem; letter-spacing: 0.05em; color: #fff;
+      background: var(--red); border: 3px solid var(--ink); padding: 4px 12px; box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(-4deg);
+    }
+    .feature h2 {
+      flex: 1; font-family: "Bangers", Impact, sans-serif; font-weight: 400; letter-spacing: 0.04em; line-height: 1;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+    }
+    .guide {
+      font-family: "Bangers", Impact, sans-serif; font-size: 1.1rem; letter-spacing: 0.05em; text-decoration: none;
+      color: var(--ink); background: var(--yellow); border: 3px solid var(--ink); border-radius: 4px;
+      padding: 5px 14px; box-shadow: 3px 3px 0 var(--ink); white-space: nowrap; transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .guide:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px 22px; }
+    .cat h3 {
+      font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 7px;
+      border-bottom: 2px dashed var(--ink); padding-bottom: 3px;
+    }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .site {
+      font-size: 0.92rem; text-decoration: none; color: var(--ink); background: #fff;
+      border: 2px solid var(--ink); border-radius: 4px; padding: 5px 10px; box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.1s, box-shadow 0.1s, background 0.1s;
+    }
+    .site:hover { background: var(--yellow); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+    .site:focus-visible, .guide:focus-visible { outline: 3px dashed var(--red); outline-offset: 3px; }
+    .note { margin-top: 14px; font-size: 0.88rem; opacity: 0.75; }
+    @media (max-width: 600px) { .feature { padding: 16px 14px 14px; transform: none; } .feature h2 { flex-basis: 100%; } }
+  </style>
+</head>
+<body>
+  <a class="back" href="resources.html">&larr; Back to resources</a>
+
+  <header>
+    <div class="kicker">Collected by @underdogbuilder</div>
+    <h1>Free 3D Files!</h1>
+  </header>
+
+  <section class="feature" aria-labelledby="f3d">
+    <div class="feature-head">
+            <h2 id="f3d">24 sites for free 3D printable files</h2>
+      <a class="guide" href="https://github.com/adarshmalpeddiwar-beep/hardware-design-resources/blob/main/3d-print-files.md" target="_blank" rel="noopener">Full guide &amp; tips &rarr;</a>
+    </div>
+    <div class="cats">
+      <div class="cat"><h3>General model libraries</h3><div class="btns">
+        <a class="site" href="https://www.printables.com/model" target="_blank" rel="noopener">Printables</a>
+        <a class="site" href="https://makerworld.com/en" target="_blank" rel="noopener">MakerWorld</a>
+        <a class="site" href="https://www.thingiverse.com" target="_blank" rel="noopener">Thingiverse</a>
+      </div></div>
+      <div class="cat"><h3>Decor, toys &amp; miniatures</h3><div class="btns">
+        <a class="site" href="https://cults3d.com/en" target="_blank" rel="noopener">Cults3D</a>
+        <a class="site" href="https://www.myminifactory.com" target="_blank" rel="noopener">MyMiniFactory</a>
+        <a class="site" href="https://pinshape.com" target="_blank" rel="noopener">Pinshape</a>
+      </div></div>
+      <div class="cat"><h3>Printer-brand libraries</h3><div class="btns">
+        <a class="site" href="https://www.crealitycloud.com" target="_blank" rel="noopener">Creality Cloud</a>
+        <a class="site" href="https://www.nexprint.com" target="_blank" rel="noopener">Nexprint (Elegoo)</a>
+        <a class="site" href="https://www.makeronline.com" target="_blank" rel="noopener">MakerOnline (Anycubic)</a>
+      </div></div>
+      <div class="cat"><h3>Search across sites</h3><div class="btns">
+        <a class="site" href="https://www.yeggi.com" target="_blank" rel="noopener">Yeggi</a>
+        <a class="site" href="https://www.stlfinder.com" target="_blank" rel="noopener">STLFinder</a>
+        <a class="site" href="https://thangs.com" target="_blank" rel="noopener">Thangs</a>
+      </div></div>
+      <div class="cat"><h3>Editable CAD</h3><div class="btns">
+        <a class="site" href="https://grabcad.com/library" target="_blank" rel="noopener">GrabCAD</a>
+        <a class="site" href="https://www.mcmaster.com/cad-models/" target="_blank" rel="noopener">McMaster-Carr</a>
+        <a class="site" href="https://www.traceparts.com/en" target="_blank" rel="noopener">TraceParts</a>
+      </div></div>
+      <div class="cat"><h3>Catalogue parts</h3><div class="btns">
+        <a class="site" href="https://www.3dcontentcentral.com" target="_blank" rel="noopener">3D ContentCentral</a>
+        <a class="site" href="https://www.3dfindit.com/en/" target="_blank" rel="noopener">3Dfindit</a>
+        <a class="site" href="https://in.misumi-ec.com" target="_blank" rel="noopener">MISUMI India</a>
+      </div></div>
+      <div class="cat"><h3>Science &amp; space</h3><div class="btns">
+        <a class="site" href="https://science.nasa.gov/3d-resources/" target="_blank" rel="noopener">NASA 3D Resources</a>
+        <a class="site" href="https://3d.nih.gov" target="_blank" rel="noopener">NIH 3D</a>
+        <a class="site" href="https://3d.si.edu" target="_blank" rel="noopener">Smithsonian 3D</a>
+      </div></div>
+      <div class="cat"><h3>Sculptures &amp; scans</h3><div class="btns">
+        <a class="site" href="https://scanthe.world" target="_blank" rel="noopener">Scan the World</a>
+        <a class="site" href="https://threedscans.com" target="_blank" rel="noopener">Three D Scans</a>
+        <a class="site" href="https://sketchfab.com/features/free-3d-models" target="_blank" rel="noopener">Sketchfab</a>
+      </div></div>
+    </div>
+    <p class="note">Check each model's licence: free to download isn't always free to sell.</p>
+  </section>
+</body>
+</html>
