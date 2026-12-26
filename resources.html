@@ -134,22 +134,14 @@
     // Snapshot of public repos; refreshed live from GitHub on load so new repos show up automatically.
     const fallback = [
       { name: "507-mechanical-movements", description: "A collection of 507 mechanisms and 2D animations.", language: "JavaScript" },
-      { name: "hardware-design-resources", description: "9 resources that taught me more about design and engineering than design school: DFM, GD&T, TRIZ, CNC, 3D printing and teardowns.", language: "" },
-      { name: "whosaround", description: "A map of Bengaluru's neighbourhoods and metro stations where people pin their X handle, area and what they do, so anyone nearby can find them and say hi.", language: "HTML" },
-      { name: "quickfab-app", description: "app.quickfab.in (coming soon)", language: "HTML" },
-      { name: "quickfab-showcase", description: "", language: "HTML", homepage: "https://quickfab-showcase.vercel.app" },
-      { name: "quickfab", description: "", language: "HTML" },
       { name: "ScrewStudio", description: "", language: "HTML" },
       { name: "holobench", description: "", language: "HTML" },
-      { name: "photo-to-3d", description: "", language: "Python" },
-      { name: "ProductSprinter", description: "", language: "HTML" },
-      { name: "REENVO", description: "", language: "" },
-      { name: "reenvo_c", description: "", language: "HTML" },
       { name: "fastener", description: "", language: "" },
-      { name: "LEDarrey", description: "", language: "" },
-      { name: "lightbox-collage", description: "", language: "HTML" },
       { name: "Animeconsole", description: "", language: "HTML" }
     ];
+
+    // Repos kept off this page (matched by exact name).
+    const HIDE = new Set(["ProductSprinter", "reenvo_c", "quickfab-showcase", "quickfab-app", "whosaround", "photo-to-3d", "LEDarrey", "quickfab", "lightbox-collage", "REENVO", "hardware-design-resources"]);
 
     const grid = document.getElementById("grid");
 
@@ -172,7 +164,7 @@
     }
 
     function render(list) {
-      grid.replaceChildren(...list.map(card));
+      grid.replaceChildren(...list.filter(r => !HIDE.has(r.name)).map(card));
     }
 
     render(fallback);
