@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources — Adarsh: Product Sprinter</title>
+  <meta name="description" content="Open-source projects and resources by Adarsh Malpeddiwar (@underdogbuilder) on GitHub." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+    :root { --ink: #14110f; --yellow: #ffd23f; --red: #e63b2e; --blue: #1f4fb5; --blue2: #2a63d4; --paper: #fff7e4; }
+    body {
+      min-height: 100vh; overflow-x: hidden; position: relative;
+      color: var(--ink); font-family: "Comic Neue", "Comic Sans MS", system-ui, sans-serif;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 26px; padding: 40px 28px 56px;
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0) 35%, rgba(8,18,50,0.55) 100%),
+        repeating-conic-gradient(from 0deg at 50% 30%, var(--blue2) 0deg 7deg, var(--blue) 7deg 14deg);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.16) 1.3px, transparent 1.8px);
+      background-size: 11px 11px;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 30%, transparent 25%, #000 85%);
+              mask-image: radial-gradient(ellipse at 50% 30%, transparent 25%, #000 85%);
+    }
+    body::after {
+      content: ""; position: fixed; inset: 10px; pointer-events: none; z-index: 0;
+      border: 4px solid var(--ink); border-radius: 4px; box-shadow: 0 0 0 10px var(--paper);
+    }
+    body > * { position: relative; z-index: 1; }
+
+    .back {
+      align-self: flex-start; display: inline-block; text-decoration: none;
+      font-family: "Bangers", Impact, sans-serif; font-size: 1.2rem; letter-spacing: 0.06em;
+      padding: 8px 18px; border: 3px solid var(--ink); border-radius: 4px;
+      background: var(--paper); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); transform: rotate(-1.5deg);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .back:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+
+    header { text-align: center; transform: rotate(-2deg); }
+    .kicker {
+      display: inline-block; font-family: "Bangers", Impact, sans-serif; letter-spacing: 0.08em;
+      font-size: clamp(0.95rem, 2vw, 1.2rem); background: var(--paper);
+      border: 3px solid var(--ink); padding: 2px 12px; box-shadow: 4px 4px 0 var(--ink); margin-bottom: 8px;
+    }
+    h1 {
+      font-family: "Bangers", Impact, sans-serif; font-weight: 400; line-height: 0.95; letter-spacing: 0.04em;
+      font-size: clamp(2.6rem, 8vw, 5rem); color: var(--yellow);
+      -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
+      text-shadow: 5px 5px 0 var(--red), 8px 8px 0 var(--ink);
+    }
+    .intro {
+      max-width: 620px; text-align: center; font-size: 1.05rem; line-height: 1.45;
+      background: #fff; border: 3px solid var(--ink); border-radius: 50% / 40%;
+      padding: 18px 34px; box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .grid {
+      width: min(1080px, 100%);
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px;
+    }
+    .repo {
+      display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--ink);
+      background: var(--paper); border: 3px solid var(--ink); border-radius: 4px;
+      padding: 16px 16px 14px; box-shadow: 6px 6px 0 var(--ink);
+      transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+    }
+    .repo:nth-child(4n+1) { transform: rotate(-1deg); }
+    .repo:nth-child(4n+2) { transform: rotate(0.8deg); }
+    .repo:nth-child(4n+3) { transform: rotate(-0.5deg); }
+    .repo:nth-child(4n)   { transform: rotate(1.1deg); }
+    .repo:hover { transform: translate(-3px, -3px) rotate(0deg); box-shadow: 9px 9px 0 var(--ink); background: var(--yellow); }
+    .repo:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+    .repo:focus-visible { outline: 3px dashed #fff; outline-offset: 5px; }
+    .repo .name {
+      font-family: "Bangers", Impact, sans-serif; font-size: 1.55rem; letter-spacing: 0.04em; line-height: 1.05;
+      overflow-wrap: anywhere;
+    }
+    .repo .desc { font-size: 0.95rem; line-height: 1.35; flex: 1; }
+    .repo .desc.empty { opacity: 0.55; font-style: italic; }
+    .repo .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+    .tag {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em;
+      border: 2px solid var(--ink); background: #fff; padding: 1px 8px; border-radius: 3px;
+    }
+    .tag:empty { visibility: hidden; }
+    .go {
+      font-family: "Bangers", Impact, sans-serif; font-size: 1.05rem; letter-spacing: 0.06em;
+      background: var(--red); color: #fff; border: 3px solid var(--ink); border-radius: 4px;
+      padding: 3px 12px; box-shadow: 3px 3px 0 var(--ink); white-space: nowrap;
+    }
+
+    .all {
+      display: inline-block; text-decoration: none; font-family: "Bangers", Impact, sans-serif;
+      font-size: 1.35rem; letter-spacing: 0.06em; padding: 8px 24px;
+      border: 3px solid var(--ink); border-radius: 4px; background: var(--yellow); color: var(--ink);
+      box-shadow: 5px 5px 0 var(--ink); transform: rotate(1.5deg); transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .all:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+
+    @media (max-width: 600px) {
+      body { padding: 30px 22px 44px; gap: 22px; }
+      .intro { border-radius: 18px; padding: 14px 18px; }
+      .grid { gap: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .repo, .back, .all { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="./">&larr; Back to the comic</a>
+
+  <header>
+    <div class="kicker">Open source by @underdogbuilder</div>
+    <h1>Resources!</h1>
+  </header>
+
+  <p class="intro">Everything I've built in the open: tools, experiments and references for makers and hardware builders. Click any panel to open it on GitHub.</p>
+
+  <main class="grid" id="grid" aria-label="Public GitHub repositories"></main>
+
+  <a class="all" href="https://github.com/adarshmalpeddiwar-beep?tab=repositories" target="_blank" rel="noopener">See everything on GitHub &rarr;</a>
+
+  <script>
+  {
+    const USER = "adarshmalpeddiwar-beep";
+    // Snapshot of public repos; refreshed live from GitHub on load so new repos show up automatically.
+    const fallback = [
+      { name: "507-mechanical-movements", description: "A collection of 507 mechanisms and 2D animations.", language: "JavaScript" },
+      { name: "hardware-design-resources", description: "9 resources that taught me more about design and engineering than design school: DFM, GD&T, TRIZ, CNC, 3D printing and teardowns.", language: "" },
+      { name: "whosaround", description: "A map of Bengaluru's neighbourhoods and metro stations where people pin their X handle, area and what they do, so anyone nearby can find them and say hi.", language: "HTML" },
+      { name: "quickfab-app", description: "app.quickfab.in (coming soon)", language: "HTML" },
+      { name: "quickfab-showcase", description: "", language: "HTML", homepage: "https://quickfab-showcase.vercel.app" },
+      { name: "quickfab", description: "", language: "HTML" },
+      { name: "ScrewStudio", description: "", language: "HTML" },
+      { name: "holobench", description: "", language: "HTML" },
+      { name: "photo-to-3d", description: "", language: "Python" },
+      { name: "ProductSprinter", description: "", language: "HTML" },
+      { name: "REENVO", description: "", language: "" },
+      { name: "reenvo_c", description: "", language: "HTML" },
+      { name: "fastener", description: "", language: "" },
+      { name: "LEDarrey", description: "", language: "" },
+      { name: "lightbox-collage", description: "", language: "HTML" },
+      { name: "Animeconsole", description: "", language: "HTML" }
+    ];
+
+    const grid = document.getElementById("grid");
+
+    function card(r) {
+      const a = document.createElement("a");
+      a.className = "repo";
+      a.href = r.html_url || ("https://github.com/" + USER + "/" + r.name);
+      a.target = "_blank"; a.rel = "noopener";
+      const name = document.createElement("div"); name.className = "name"; name.textContent = r.name;
+      const desc = document.createElement("p");
+      desc.className = "desc" + (r.description ? "" : " empty");
+      desc.textContent = r.description || "Open the repo to see what's inside.";
+      const foot = document.createElement("div"); foot.className = "foot";
+      const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = r.language || "";
+      const go = document.createElement("span"); go.className = "go"; go.textContent = "Open \u2192";
+      foot.append(tag, go);
+      a.append(name, desc, foot);
+      a.setAttribute("aria-label", r.name + " on GitHub" + (r.description ? ": " + r.description : ""));
+      return a;
+    }
+
+    function render(list) {
+      grid.replaceChildren(...list.map(card));
+    }
+
+    render(fallback);
+
+    fetch("https://api.github.com/users/" + USER + "/repos?type=owner&sort=pushed&per_page=100")
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(data => {
+        const live = data.filter(r => !r.private && !r.fork && !r.archived);
+        if (live.length) render(live);
+      })
+      .catch(() => { /* keep the snapshot */ });
+  }
+  </script>
+</body>
+</html>

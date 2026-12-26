@@ -150,6 +150,17 @@
     button:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
     button:focus-visible { outline: 3px dashed #fff; outline-offset: 4px; }
     button:disabled { opacity: 0.45; cursor: default; }
+    /* Link to the Resources page, styled like a comic caption box */
+    .res {
+      display: inline-flex; align-items: center; min-height: 48px; text-decoration: none;
+      font-family: "Bangers", Impact, sans-serif; font-size: 1.35rem; letter-spacing: 0.06em;
+      padding: 6px 22px; border: 3px solid var(--ink); border-radius: 4px;
+      background: var(--paper); color: var(--ink); box-shadow: 5px 5px 0 var(--ink);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .res:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+    .res:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+    .res:focus-visible { outline: 3px dashed #fff; outline-offset: 4px; }
     /* Speech-bubble page counter */
     .counter {
       position: relative; min-width: 170px; text-align: center; white-space: nowrap;
@@ -183,7 +194,7 @@
         display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center;
         gap: 12px; width: min(88vw, 420px);
       }
-      button { font-size: 1.15rem; padding: 6px 16px; min-height: 44px; white-space: nowrap; }
+      button, .res { font-size: 1.15rem; padding: 6px 14px; min-height: 44px; white-space: nowrap; }
       #prev { transform: rotate(-1deg); }
       #next { transform: rotate(1deg); }
     }
@@ -206,6 +217,7 @@
   </div>
   <div class="controls">
     <button id="prev" aria-label="Previous page">&larr; Prev</button>
+    <a class="res" href="resources.html">Resources</a>
     <button id="next" aria-label="Next page">Next &rarr;</button>
   </div>
 
