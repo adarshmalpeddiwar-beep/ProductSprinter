@@ -1,0 +1,30 @@
+/* Social links: fixed in the top-right corner on desktop, a centred row at the bottom on phones. */
+.social {
+  position: fixed; top: 26px; right: 26px; z-index: 70;
+  display: flex; gap: 10px; align-items: center;
+}
+.social a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--yellow, #ffd23f); color: var(--ink, #14110f);
+  border: 3px solid var(--ink, #14110f); box-shadow: 3px 3px 0 var(--ink, #14110f);
+  transition: transform 0.1s, box-shadow 0.1s, background 0.1s;
+}
+.social a:nth-child(2) { background: #fff; }
+.social a:hover { transform: translate(-2px, -2px) rotate(-6deg); box-shadow: 5px 5px 0 var(--ink, #14110f); }
+.social a:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink, #14110f); }
+.social a:focus-visible { outline: 3px dashed #fff; outline-offset: 3px; }
+.social svg { width: 22px; height: 22px; display: block; }
+.social .handle {
+  font-family: "Bangers", Impact, sans-serif; font-size: 1.05rem; letter-spacing: 0.05em;
+  background: #fff; color: var(--ink, #14110f); border: 3px solid var(--ink, #14110f);
+  padding: 3px 10px; box-shadow: 3px 3px 0 var(--ink, #14110f); transform: rotate(2deg);
+}
+.social .handle { display: none; }
+@media (max-width: 600px) {
+  .social {
+    position: static; order: 99; justify-content: center; margin-top: 4px;
+  }
+  .social .handle { display: inline-block; font-size: 0.95rem; }
+  .social a { width: 42px; height: 42px; }
+}

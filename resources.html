@@ -115,6 +115,7 @@
       .repo, .back, .all { transition: none; }
     }
   </style>
+  <link rel="stylesheet" href="social.css?v=20261226c">
 </head>
 <body>
   <a class="back" href="./">&larr; Back to the comic</a>
@@ -165,7 +166,7 @@
 
     // Resource collections shown first, each opening its own page.
     const collections = [
-      { name: "24 sites for free 3D printable files", description: "Model libraries, CAD catalogues, search engines and museum scans, sorted by what you're printing.", href: "3d-print-sites.html?v=20261226b", tag: "Guide" }
+      { name: "24 sites for free 3D printable files", description: "Model libraries, CAD catalogues, search engines and museum scans, sorted by what you're printing.", href: "3d-print-sites.html?v=20261226c", tag: "Guide" }
     ];
     function collectionCard(c) {
       const a = card({ name: c.name, description: c.description, language: c.tag, html_url: c.href });
@@ -183,5 +184,14 @@
 
   }
   </script>
+  <nav class="social" aria-label="Social media">
+    <span class="handle">@underdogbuilder</span>
+    <a href="https://www.instagram.com/underdogbuilder/" target="_blank" rel="noopener" aria-label="Instagram: @underdogbuilder" title="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="https://x.com/underdogbuilder" target="_blank" rel="noopener" aria-label="X: @underdogbuilder" title="X">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.34l4.37 5.78L17.75 3Zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45Z"/></svg>
+    </a>
+  </nav>
 </body>
 </html>
